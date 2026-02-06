@@ -7,7 +7,7 @@
   position: relative;
 
   & strong {
-    color: var(--color-ve-500);
+    color: var(--color-ve-50);
   }
 }
 
@@ -26,7 +26,7 @@
     transform: translateX(-60%);
     width: 50%;
     height: 3px;
-    background-color: var(--color-az-500);
+    background-color: var(--color-az-50);
     border-radius: 2px;
   }
 }
@@ -43,9 +43,9 @@
 
     .categoriasItem {
       cursor: pointer;
-      background-color: var(--card);
+      background-color: var(--card-40);
       backdrop-filter: var(--backdrop);
-      border: 2px solid var(--card-border);
+      border: 2px solid var(--card-30);
       border-radius: 20px;
       padding: 1rem;
       transition: all 0.3s ease;
@@ -57,7 +57,7 @@
 
       & svg {
         font-size: 2rem;
-        color: var(--color-az-500);
+        color: var(--color-az-50);
         transition: transform 0.2s ease;
       }
 
@@ -70,7 +70,7 @@
       &:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
-        border-color: var(--color-az-500);
+        border-color: var(--color-az-50);
 
         & svg {
           transform: scale(1.1);
@@ -79,15 +79,15 @@
     }
 
     .activo {
-      background-color: var(--color-az-500);
-      box-shadow: 0 0px 30px var(--color-az-400);
+      background-color: var(--color-az-50);
+      box-shadow: 0 0px 30px var(--color-az-40);
 
       &:hover {
-        box-shadow: 0 0px 30px var(--color-az-400);
+        box-shadow: 0 0px 30px var(--color-az-40);
       }
 
       & svg {
-        color: var(--text-primary);
+        color: var(--text-60);
       }
     }
 
@@ -100,10 +100,10 @@
 
 .articulos {
   padding: 1.25rem;
-  background-color: var(--card);
+  background-color: var(--card-40);
   backdrop-filter: var(--backdrop);
-  box-shadow: 4px 4px 6px var(--card-box-shadow-hover);
-  border: 2px solid var(--card-border);
+  box-shadow: 4px 4px 6px var(--card-20);
+  border: 2px solid var(--card-30);
   border-radius: 20px;
   line-height: 1.6;
 
@@ -111,23 +111,24 @@
     text-transform: uppercase;
   }
 
-  & h2, & h3  {
-    margin-bottom: 1rem;
+  & h2,
+  & h3 {
+    margin-bottom: 1em;
     letter-spacing: 1px;
   }
 
   & p,
   & strong {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.5em;
   }
 
   & ol {
-    padding-left: 2rem;
-    list-style-type:decimal-leading-zero;
+    padding-left: 2em;
+    list-style-type: decimal-leading-zero;
 
     & li {
       margin-bottom: 16px;
-      padding-left:0.5rem;
+      padding-left: 0.5rem;
     }
 
     & li::marker {
@@ -144,36 +145,36 @@
 .tablaContainer {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  box-shadow: 0 4px 8px var(--card-box-shadow-hover);
+  margin: 1.5em 0;
+  box-shadow: 0 4px 8px var(--card-20);
   border-radius: 12px;
   overflow: hidden;
 
 }
 
 .tablaRow {
-  background-color: var(--answers);
+  background-color: var(--card-50);
   transition: 0.3s ease-in-out;
 
   &:hover {
-    background-color: var(--card-border);
+    background-color: var(--card-30);
   }
 }
 
 
 
 .tablaHeader {
-  background-color: var(--color-ve-500);
+  background-color: var(--color-ve-50);
   text-align: left;
   padding: 1rem;
   font-weight: bold;
-  
+
 
 }
 
 .tablaCell {
   padding: 1rem;
-  
+
 }
 
 @media (max-width: 768px) {
@@ -183,30 +184,30 @@
 }
 
 @media (max-width:500px) {
-  .tablaContainer   {
+  .tablaContainer {
 
-      & th {
-          display: none;
+    & th {
+      display: none;
+    }
+
+    & td {
+      display: grid;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+
+
+      &:first-child {
+        padding-top: 2rem;
       }
-      & td {
-          display: grid;
-          gap: 0.5rem;
-          padding: 0.5rem 1rem;
 
-
-          &:first-child {
-              padding-top: 2rem;
-          }
-
-          &:last-child {
-              padding-bottom: 2rem;
-          }
-
-          &::before {
-              content: attr(data-cell) ": ";
-              font-weight: 700;
-          }
+      &:last-child {
+        padding-bottom: 2rem;
       }
+
+      &::before {
+        content: attr(data-cell) ": ";
+        font-weight: 700;
+      }
+    }
   }
-} 
-
+}

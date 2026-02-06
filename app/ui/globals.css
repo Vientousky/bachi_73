@@ -4,31 +4,61 @@
 
   --backdrop: blur(8px);
 
+  --background: rgba(239, 241, 242, 0.98);
+  --background-line: rgb(215, 218, 220);
+  --background-hero: rgba(48, 48, 54, 0.7);
+
+
+  --card-50: rgba(227, 230, 232, 0.65);
+  --card-40: rgba(219, 220, 222, 0.65);
+  --card-30: rgba(186, 190, 192, 0.65);
+  --card-20: rgba(157, 160, 162, 0.65);
+
+  --text-60: rgb(0, 0, 0);
+  --text-50: rgb(46, 46, 49);
+
+
+  --color-az-50: #3a7cd9;
+  --color-az-40: #3180ee;
+  --color-mo-50: #9a70e0;
+  --color-mo-40: #774bbd;
+  --color-ve-50: #31af50;
+  --color-ve-40: #347e47;
+}
+
+[data-theme="dark"] {
+
   --background: rgba(18, 18, 18, 0.98);
   --background-line: rgb(40, 40, 40);
   --background-hero: rgba(20, 20, 30, 0.70);
 
 
-  --card: rgba(30, 30, 30, 0.65);
-  --card-hover: rgba(46, 43, 43, 0.65);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --card-box-shadow-hover: rgba(0, 0, 0, 0.3);
+  --card-50: rgba(30, 30, 30, 0.65);
+  --card-40: rgba(46, 43, 43, 0.65);
+  --card-30: rgba(255, 255, 255, 0.1);
+  --card-20: rgba(0, 0, 0, 0.3);
 
-  --answers: rgba(49, 49, 54, 0.7);
+  --text-60: rgb(255, 255, 255);
+  --text-50: rgb(233, 235, 239);
 
-  --text-primary: rgb(255, 255, 255);
-  --text-secondary: rgb(233, 235, 239);
 
-  --tabla-canbeza: rgba(36, 36, 37, 0.61);
+  --color-az-50: #3a7cd9;
+  --color-az-40: #3180ee;
+  --color-mo-50: #9a70e0;
+  --color-mo-40: #774bbd;
+  --color-ve-50: #31af50;
+  --color-ve-40: #347e47;
 
-  --color-az-500: #3a7cd9;
-  --color-az-400: #3180ee;
-  --color-mo-500: #9a70e0;
-  --color-mo-400: #774bbd;
-  --color-ve-500: #31af50;
-  --color-ve-400: #347e47;
+}
 
-  --F-H: rgba(29, 36, 46, 0.712);
+/*==============*/
+/*RESETEO GLOBAL*/
+/*==============*/
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html {
@@ -36,19 +66,13 @@ html {
 }
 
 body {
-  color: var(--text-primary);
+  color: var(--text-60);
   background-color: var(--background);
   background-image:
     linear-gradient(to right, var(--background-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--background-line) 1px, transparent 1px);
   background-size: 6rem 4rem;
   font-family: var(--font-montserrat);
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 h1,
@@ -71,6 +95,10 @@ a {
   text-decoration: none;
 }
 
+/*=========================*/
+/*CLASES PARA EL USO GLOBAL*/
+/*=========================*/
+
 .site {
   min-height: 100dvh;
   display: grid;
@@ -78,18 +106,27 @@ a {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.box {
+  background: var(--card-50);
+  backdrop-filter: var(--backdrop);
+  border: 1px solid var(--card-30);
+  border-radius: 12px;
+  box-shadow: 2px 2px 4px var(--card-20);
+  transition: 0.3s ease-in-out;
+}
+
 .text-gradient {
   background: linear-gradient(90deg,
-      var(--color-az-500),
+      var(--color-az-50),
       #ffffff,
-      var(--color-ve-500));
+      var(--color-ve-50));
   background-clip: text;
   color: transparent;
 
 }
 
 .titulo {
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-size: clamp(2.25em, 5vw, 3.25em);
   font-weight: bold;
   line-height: 1.2;
   text-align: center;

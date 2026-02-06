@@ -1,4 +1,7 @@
 .about {
+
+    --boder: 18px;
+
     padding: 10rem 0 10rem 0;
     max-width: 1000px;
     min-height: 60vh;
@@ -8,7 +11,7 @@
     display: flex;
     gap: 2.5rem;
 
-    .aboutImg {
+    .gallery {
         flex: 0 0 50%;
         max-width: 50%;
     }
@@ -21,15 +24,15 @@
 
 /* <===< Lugar de imagen >===> */
 
-.aboutImg {
+.gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: 220px 220px;
     gap: 20px;
 
-    & div {
-        transition: transform 0.3s ease-in-out;
+    .square {
         overflow: hidden;
+        transition: transform 0.3s ease-in-out;
 
         & img {
             width: 100%;
@@ -38,22 +41,31 @@
         }
     }
 
-    .item {
-        border-radius: 0 20px;
-        box-shadow: 0 0 4rem var(--color-az-400);
-        transform: translate(-10%, -6%);
+    .square1,
+    .square4 {
         z-index: 1;
+        border-radius: 0 var(--boder);
+
+        &:hover {
+            transform: rotate(0deg);
+        }
+
+    }
+
+    .square1 {
+        border-radius: 0 var(--boder);
+        box-shadow: 0 0 4rem var(--color-az-40);
+        transform: translate(-10%, -6%);
 
         &:hover {
             transform: translate(0%, 0%);
         }
     }
 
-    .item2,
-    .item3 {
-        border-radius: 20px;
+    .square2,
+    .square3 {
+        border-radius: var(--boder);
         grid-column: span 2;
-        z-index: 2;
 
 
         &:hover {
@@ -62,13 +74,8 @@
     }
 
 
-    .item4 {
+    .square4 {
         transform: rotate(-5deg);
-        border-radius: 0 20px;
-
-        &:hover {
-            transform: rotate(0deg);
-        }
     }
 }
 
@@ -77,29 +84,29 @@
 
 .aboutInfo {
 
-    & h1,
-    & h2 {
+    .title,
+    .subtitle {
         margin-bottom: 1rem;
     }
 
-    & h1 {
+    .title {
         font-size: 3.25rem;
-
+        font-weight: 700;
     }
 
-    & h2 {
-        font-size: 2rem;
-
-        > .strong {
-            color: var(--color-az-500);
-            font-family: var( --font-sofia);
-            letter-spacing: 2px;
-        }
+    .subtitle {
+        font-size: 2em;
+        font-weight: 500;
     }
 
-    & p {
-        color: var(--text-secondary);
-        font-size: 1.26rem;
+    & strong {
+        color: var(--color-az-50);
+        letter-spacing: 2px;
+    }
+
+    .description {
+        color: var(--text-50);
+        font-size: 1.25em;
         font-weight: 500;
         line-height: 1.6;
     }
@@ -109,20 +116,21 @@
 
 @media (max-width: 924px) {
     .about {
+        padding: 5rem 0 5rem 0;
         flex-direction: column;
 
-        .aboutImg {
+        .gallery {
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: 220px;
             flex: 0 0 100%;
             max-width: 100%;
 
-            .item {
+            .square {
                 transform: translate(-1%, 5%);
             }
 
-            .item3,
-            .item4 {
+            .square3,
+            .square3 {
                 display: none;
             }
         }
@@ -135,9 +143,7 @@
 }
 
 @media (max-width: 768px) {
-
-
-    .aboutImg {
+    .gallery {
         display: none;
     }
 }

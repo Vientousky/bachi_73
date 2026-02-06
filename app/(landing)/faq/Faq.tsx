@@ -4,11 +4,8 @@ import { useState } from "react";
 import { Answer } from "./Answers";
 import styles from "./index.module.css";
 import data from "@/app/data/repuestas.json";
-import {
-  LuFileText,
-  LuClipboardCheck,
-  LuBookOpenCheck,
-} from "react-icons/lu";
+import { LuFileText, LuClipboardCheck, LuBookOpenCheck } from "react-icons/lu";
+import clsx from "clsx";
 
 type Category = keyof typeof data;
 
@@ -25,7 +22,8 @@ const categoryTitles: Record<Category, string> = {
 };
 
 const FAQ: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<Category>("Reglamento");
+  const [selectedCategory, setSelectedCategory] =
+    useState<Category>("Reglamento");
 
   const handleCategoryChange = (category: Category) => {
     if (category !== selectedCategory) {
@@ -35,14 +33,13 @@ const FAQ: React.FC = () => {
 
   return (
     <section className={styles.faq} id="pregunta">
-
       <h1 className="titulo">Preguntas frecuentes</h1>
 
       <div className={styles.categorias}>
         {(Object.keys(data) as Category[]).map((category) => (
           <div
             key={category}
-            className={`${styles.filterItem} ${selectedCategory === category ? styles.activeFilter : ""}`}
+            className={clsx("box", styles.filterItem, selectedCategory === category && styles.activeFilter )}
             onClick={() => handleCategoryChange(category)}
           >
             {categoryIcons[category]}

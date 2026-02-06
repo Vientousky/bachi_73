@@ -6,6 +6,7 @@ export default function page() {
     {
       title: "Turno Manaña directorar general:",
       description: "Facundes Maria",
+      linea: false,
     },
     {
       title: "Turno Tarde vicedirectora:",
@@ -34,32 +35,15 @@ export default function page() {
       <h1>Jerarquia institucional EES N59</h1>
 
       <section className={styles.hierarchy}>
-        {hierarchy.map((item) => (
+        {hierarchy.map((item, index) => (
           <Card
-            key={item.title}
+            key={index}
             title={item.title}
             description={item.description}
             line={item.linea}
+            index={index}
           />
         ))}
-        <Card
-          title="Asesora Pedagogica:"
-          description="Melanie Solis"
-          line
-          clases="ml-4"
-        />
-        <Card
-          title="Auxilir docente:"
-          description="Dependiendo de que curso este su hijo tendra una auxiliar docente u otra"
-          line
-          clases="ml-4"
-        />
-      </section>
-
-      <section>
-        <figure></figure>
-
-        <h1></h1>
       </section>
     </main>
   );

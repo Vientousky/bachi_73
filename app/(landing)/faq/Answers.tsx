@@ -1,5 +1,6 @@
-import styles from "./index.module.css";
+import clsx from "clsx";
 import { BsChevronDoubleDown } from "react-icons/bs";
+import styles from "./index.module.css";
 
 interface AnswerProps {
   titulo: string;
@@ -17,7 +18,7 @@ interface AnswerProps {
 
 export const Answer: React.FC<AnswerProps> = ({ titulo, descripcion, list, requisitos, venta_uniformes}) => {
   return (
-    <details name="info" className={styles.item}>
+    <details name="info" className={clsx("box", styles.item)}>
       <summary className={styles.question}>
         <p>{titulo}</p>
         <BsChevronDoubleDown />

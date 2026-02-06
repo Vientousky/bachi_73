@@ -3,19 +3,32 @@ import styles from "./index.module.css";
 import clsx from "clsx";
 
 interface Card {
+  id?: number;
   title: string;
   description: string;
   clases?: "ml-2" | "ml-3" | "ml-4";
   line?: boolean;
+  index: number;
 }
 
-export default function Card({ title, description, clases, line }: Card) {
+export default function Card({
+  title,
+  description,
+  clases,
+  line,
+  index,
+}: Card) {
   return (
-    <article className={clsx(styles.workesCard, clases && styles[clases] )}>
+    <article className={clsx(styles.workesCard, clases && styles[clases])}>
       {line && (
-        <div className={styles.line}>
+        <div className={clsx(styles.line)}>
           <div className={styles.top}></div>
-          <div className={styles.buttom}></div>
+          <div
+            className={clsx(
+              styles.button,
+              index === Card.length - 1 && styles.final,
+            )}
+          ></div>
         </div>
       )}
 

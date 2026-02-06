@@ -1,72 +1,79 @@
-import React from "react";
 import styles from "./contact.module.css";
 import { BsTelephone, BsEnvelopeAt, BsGeoAlt } from "react-icons/bs";
+import clsx from "clsx";
 
-type Turno = 'Mañana' | 'Tarde' | 'Vespertino';
+type Contact = {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+};
 
-type Horario = {
+type Turno = "Mañana" | "Tarde" | "Vespertino";
+
+type NounProps = {
   turno: Turno;
   horario: string;
   directivo: string;
 };
 
-const Contact: React.FC = () => {
+export default function Contact() {
+  const contact = [
+    {
+      icon: BsTelephone,
+      title: "Numero",
+      description: "3644 **** ",
+    },
+    {
+      icon: BsEnvelopeAt,
+      title: "Correo",
+      description: "NO DISPONIBLE ",
+    },
+    {
+      icon: BsGeoAlt,
+      title: "Ubicados en:",
+      description: "Mz 140 Pc 4 Barrio 713 viviendas, Saenz Peña Chaco",
+    },
+  ];
 
-  const horarios: Horario[] = [
+  const noun: NounProps[] = [
     {
-      turno: 'Mañana',
-      horario: '7:15 AM - 11:00 PM',
-      directivo: 'Directora: Fagunde Maria ',
+      turno: "Mañana",
+      horario: "7:15 AM - 11:00 PM",
+      directivo: "Directora: Fagunde Maria ",
     },
     {
-      turno: 'Tarde',
-      horario: '1:10 PM - 4:00 PM',
-      directivo: 'ViceDirector: Dino Campañola',
+      turno: "Tarde",
+      horario: "1:10 PM - 4:00 PM",
+      directivo: "ViceDirector: Marisa Martinez",
     },
     {
-      turno: 'Vespertino',
-      horario: '5:30 PM - 8:00 PM',
-      directivo: 'ViceDirectora: Blaho Andre',
+      turno: "Vespertino",
+      horario: "5:30 PM - 8:00 PM",
+      directivo: "ViceDirectora: Dante Balda",
     },
   ];
 
   return (
     <section className={styles.contact} id="contacto">
       <div className={styles.container}>
-
-        <h1 className="titulo" >Contactos</h1>
+        <h1 className="titulo">Contactos</h1>
 
         <article className={styles.infoBody}>
-          <div className={styles.card}>
-            <h1>
-              <BsTelephone />
-              Numero
-            </h1>
-            <p>3644 **** **</p>
-          </div>
-
-          <div className={styles.card}>
-            <h1>
-              <BsEnvelopeAt />
-              Correo
-            </h1>
-            <p>EJemplo@gmail.com</p>
-          </div>
-
-          <div className={`${styles.card} ${styles.ubi}`}>
-            <h1>
-              <BsGeoAlt />
-              Ubicacion
-            </h1>
-            <p>Mz 140 Pc 4 Barrio 713 viviendas, Saenz Peña Chaco</p>
-          </div>
+          {contact.map((item, index) => (
+            <div key={index} className={clsx("box", styles.card, styles.ubi)}>
+              <h1>
+                <item.icon />
+                {item.title}
+              </h1>
+              <p>{item.description}</p>
+            </div>
+          ))}
         </article>
 
-        <h1 className={styles.info} >Horario de Anteción al Publico</h1>
+        <h1 className={styles.info}>Horario de Anteción al Publico</h1>
 
-        <article className={styles.container}>
+        <article className={clsx("box",styles.container)}>
           <table className={styles.table}>
-
             <thead className={styles.thead}>
               <tr>
                 <th>Turnos</th>
@@ -76,12 +83,12 @@ const Contact: React.FC = () => {
             </thead>
 
             <tbody className={styles.tbody}>
-              {horarios.map((x, index)=> (
-                 <tr key={index}>
-                 <td data-cell='Turnos' >{x.turno}</td>
-                 <td data-cell='Horarios' >{x.horario}</td>
-                 <td data-cell='Responsable' >{x.directivo}</td>
-               </tr>
+              {noun.map((x, index) => (
+                <tr key={index}>
+                  <td data-cell="Turnos">{x.turno}</td>
+                  <td data-cell="Horarios">{x.horario}</td>
+                  <td data-cell="Responsable">{x.directivo}</td>
+                </tr>
               ))}
             </tbody>
           </table>
@@ -100,6 +107,4 @@ const Contact: React.FC = () => {
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

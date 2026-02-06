@@ -1,4 +1,5 @@
 import styles from "./propuestas.module.css";
+import clsx from "clsx";
 import { BsPeople, BsBook, BsAlarm, BsArrowRight } from "react-icons/bs";
 
 interface Card {
@@ -47,7 +48,7 @@ const Propuestas: React.FC = () => {
 
       <div className={styles.container}>
         {cards.map((x, index) => (
-          <div key={index} className={styles.card}>
+          <div key={index} className={clsx("box", styles.card)}>
             <div className={styles.icon}>
               <x.icon />
             </div>
