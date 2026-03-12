@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "../layout/header/Header";
+import Footer from "../layout/footer/Footer";
 export const metadata: Metadata = {
   title: "EES N°59 - Colegio del Centenario",
   description:
@@ -49,7 +51,9 @@ export default function LoadingLayout({
 }>) {
   return (
     <>
+    <Header/>
     { children }
+    <Footer/>
     </>
   );
 }

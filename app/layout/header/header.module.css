@@ -22,9 +22,9 @@
 @keyframes enhance {
     to {
         top: 2%;
-        background-color: var(--card);
+        background-color: var(--card-50);
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        backdrop-filter: var(--backdrop);
+        backdrop-filter: blur(8px);
     }
 }
 
@@ -51,7 +51,7 @@
         transition: color 0.3s ease, transform 0.3s ease;
 
         &:hover {
-            color: var(--color-az-500);
+            color: var(--color-az-50);
             transform: scale(1.06);
         }
     }
@@ -59,8 +59,8 @@
 
 
 .activeLink {
-    color: var(--color-az-500);
-    border-bottom: 2px solid var(--color-az-500);
+    color: var(--color-az-50);
+    border-bottom: 2px solid var(--color-az-50);
     font-weight: bold;
     transform: scale(1.06);
 }
@@ -82,24 +82,23 @@
         width: 100%;
         padding: 1rem;
         border-radius: 20px;
-        background-color: var(--F-H);
+        background: var(--card-50);
         transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-    
+
         &.open {
             visibility: visible;
             opacity: 1;
             transform: translateY(0);
         }
-    
+
         & .activeLink {
             border: none;
         }
     }
-    
+
 
 
     .btn {
-
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -124,4 +123,3 @@
     }
 
 }
-

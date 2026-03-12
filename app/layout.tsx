@@ -9,7 +9,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="site">
-        {children}
+          {children}
       </body>
     </html>
   );

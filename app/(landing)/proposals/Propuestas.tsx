@@ -1,13 +1,12 @@
 import styles from "./propuestas.module.css";
 import clsx from "clsx";
-import { BsPeople, BsBook, BsAlarm, BsArrowRight } from "react-icons/bs";
+import { BsPeople, BsBook, BsAlarm } from "react-icons/bs";
 
 interface Card {
   icon: React.ElementType;
   titulo: string;
   descripcion: string;
   lista?: { titulo: string; texto: string }[];
-  url?: string;
 }
 
 const Propuestas: React.FC = () => {
@@ -36,7 +35,6 @@ const Propuestas: React.FC = () => {
     {
       icon: BsPeople,
       titulo: "Equipos de Trabajo",
-      url: "/equipo-trabajo",
       descripcion:
         "Contamos con un equipo de profesionales capacitados, comprometidos en brindar la mejor experiencia educativa a nuestros estudiantes.",
     },
@@ -63,13 +61,6 @@ const Propuestas: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            )}
-
-            {index === 2 && (
-              <a href={x.url} >
-                Saber Mas
-                <BsArrowRight />
-              </a>
             )}
           </div>
         ))}

@@ -25,10 +25,6 @@ export default function Heros() {
             <Link className={styles.ir} href="/reglamento">
               Ver Reglamento
             </Link>
-
-            <a className={styles.donwload} href="">
-              Descargar
-            </a>
           </div>
         </div>
       </section>

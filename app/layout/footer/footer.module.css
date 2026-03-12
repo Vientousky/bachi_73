@@ -1,7 +1,7 @@
 .footer {
-    background-color: var(--card);
-    backdrop-filter: var(--backdrop);
-    border: 1px solid var(--card-border);
+    background-color: var(--card-50);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--card-30);
     border-radius: 20px 20px 0 0;
     max-width: 1000px;
     min-height: 26vh;
@@ -17,7 +17,7 @@
 
 .info {
     justify-content: space-between;
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-30);
     padding-bottom:1rem ;
     
 
@@ -26,13 +26,13 @@
 
         .titulo {
             margin-bottom: 1.6rem;
-            font-size: 3rem;
-            color: var(--color-mo-500);
+            font-size: 3em;
+            color: var(--color-mo-50);
             text-align: center;
         }
 
         .subtitulo {
-            font-size: 1.5rem;
+            font-size: 1.5em;
             font-family: var(--font-sofia);
             font-style: italic;
             position: absolute;
@@ -42,7 +42,7 @@
         }
 
         .eslogan {
-            font-size: 1.1rem;
+            font-size: 1.1em;
             line-height: 1.6;
             margin-bottom: 1rem;
             text-align: center;
@@ -58,16 +58,15 @@
         & a {
             display: flex;
             align-items: center; 
-            font-size: 1.4rem;
+            font-size: 1.4em;
             transition:all 0.3s ease-in-out;
-            background-color: var(--answers);
-            border: 1px solid var(--card-border);
+            border: 1px solid var(--card-30);
             border-radius: 10px;
             padding: 10px ; 
     
             &:hover {
                 transform: scale(1.1); 
-                background-color: var(--color-mo-500); 
+                background-color: var(--color-mo-50); 
                 transform: rotate(10deg);
             }
         }

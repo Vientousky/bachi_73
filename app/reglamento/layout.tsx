@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import Header from "../layout/header/Header";
+import Footer from "../layout/footer/Footer";
 
 export const metadata: Metadata = {
   title: "ESS N°59 | Reglamentos",
@@ -34,5 +36,10 @@ export default function LoadingLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return (
+    <>
+      {children} 
+      <Footer />
+    </>
+  );
 }
